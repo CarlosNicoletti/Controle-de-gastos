@@ -2,6 +2,13 @@
 
 Todas as mudanças importantes deste projeto ficam registradas aqui.
 
+## [0.6.0] - 2026-11-27
+### Adicionado
+- Data em cada gasto (Enter usa a data de hoje)
+- Validação da data digitada
+- Filtro por mês no resumo
+- Pausa após a listagem e o resumo, para dar tempo de ler
+
 ## [0.5.1] - 2026-11-27
 ### Corrigido
 - Categorias com maiúsculas, minúsculas ou espaços diferentes (ex: "mercado" e "Mercado") agora são tratadas como a mesma

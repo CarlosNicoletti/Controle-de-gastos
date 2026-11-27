@@ -10,6 +10,7 @@ manipulação de arquivos e, nas próximas versões, banco de dados.
 - Dados salvos em arquivo CSV (não se perdem ao fechar o programa)
 - Validação do valor digitado
 - Resumo com total por categoria e total geral
+- Data em cada gasto e resumo filtrado por mês
 
 ## ▶️ Como rodar
 ```
@@ -18,7 +19,7 @@ python main.py
 
 ## 🛣️ Próximos passos
 - [x] Resumo por categoria e total geral
-- [ ] Filtrar gastos por mês
+- [x] Filtrar gastos por mês
 - [ ] Editar e excluir gastos
 - [ ] Trocar o CSV por um banco de dados SQLite
 - [ ] Gráfico dos gastos por categoria
