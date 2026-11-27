@@ -2,6 +2,12 @@
 
 Todas as mudanças importantes deste projeto ficam registradas aqui.
 
+## [0.8.0] - 2026-11-27
+### Adicionado
+- Escolha da categoria pela lista de categorias já usadas (por número), evitando duplicadas por erro de digitação
+### Alterado
+- Descrição passa a começar com letra maiúscula automaticamente
+
 ## [0.7.0] - 2026-11-27
 ### Adicionado
 - Opção para editar um gasto (Enter mantém o valor atual)
