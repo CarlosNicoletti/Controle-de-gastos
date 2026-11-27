@@ -1,0 +1,5 @@
+# Dados pessoais (não vão para o GitHub)
+gastos.csv
+
+# Arquivos gerados pelo Python
+__pycache__/
