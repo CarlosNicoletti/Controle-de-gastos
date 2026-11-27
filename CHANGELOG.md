@@ -2,6 +2,12 @@
 
 Todas as mudanças importantes deste projeto ficam registradas aqui.
 
+## [0.7.0] - 2026-11-27
+### Adicionado
+- Opção para editar um gasto (Enter mantém o valor atual)
+- Opção para excluir um gasto, com confirmação
+- Lista de gastos numerada
+
 ## [0.6.0] - 2026-11-27
 ### Adicionado
 - Data em cada gasto (Enter usa a data de hoje)
