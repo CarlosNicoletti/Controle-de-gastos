@@ -1,5 +1,5 @@
-# Controle de Gastos - versão 0.4
-# Agora os gastos ficam salvos no arquivo gastos.csv
+# Controle de Gastos - versão 0.5.1
+# Registra gastos, salva em CSV e mostra resumo por categoria
 
 import csv
 import os
@@ -43,7 +43,7 @@ while True:
         # pede os dados do gasto
         descricao = input("Descrição: ")
         valor_texto = input("Valor (ex: 25,90): ")
-        categoria = input("Categoria: ")
+        categoria = input("Categoria: ").strip().capitalize()
 
         try:
             valor = float(valor_texto.replace(",", "."))
