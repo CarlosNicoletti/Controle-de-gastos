@@ -2,6 +2,14 @@
 
 Todas as mudanças importantes deste projeto ficam registradas aqui.
 
+## [0.5.1] - 2026-11-27
+### Corrigido
+- Categorias com maiúsculas, minúsculas ou espaços diferentes (ex: "mercado" e "Mercado") agora são tratadas como a mesma
+
+## [0.5.0] - 2026-11-27
+### Adicionado
+- Opção "Resumo" no menu, com o total por categoria e o total geral
+
 ## [0.4.0] - 2026-11-27
 ### Adicionado
 - Gastos salvos em arquivo CSV

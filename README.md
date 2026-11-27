@@ -9,6 +9,7 @@ manipulação de arquivos e, nas próximas versões, banco de dados.
 - Listar todos os gastos cadastrados
 - Dados salvos em arquivo CSV (não se perdem ao fechar o programa)
 - Validação do valor digitado
+- Resumo com total por categoria e total geral
 
 ## ▶️ Como rodar
 ```
@@ -16,10 +17,11 @@ python main.py
 ```
 
 ## 🛣️ Próximos passos
-- [ ] Resumo por categoria e total do mês
-- [ ] Editar e excluir gastos
+- [x] Resumo por categoria e total geral
+- [ ] Filtrar gastos por mês
 - [ ] Trocar o CSV por um banco de dados SQLite
 - [ ] Gráfico dos gastos por categoria
+
 
 ## 📚 O que estou aprendendo
 `while`, `if/elif/else`, listas, dicionários, funções, `try/except`,
