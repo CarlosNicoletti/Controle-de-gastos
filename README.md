@@ -19,6 +19,7 @@ python main.py
 ## 🛣️ Próximos passos
 - [x] Resumo por categoria e total geral
 - [ ] Filtrar gastos por mês
+- [ ] Editar e excluir gastos
 - [ ] Trocar o CSV por um banco de dados SQLite
 - [ ] Gráfico dos gastos por categoria
 
