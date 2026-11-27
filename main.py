@@ -1,7 +1,33 @@
-# Controle de Gastos - versão 0.3
-# Menu principal do programa
+# Controle de Gastos - versão 0.4
+# Agora os gastos ficam salvos no arquivo gastos.csv
 
-gastos = []  # lista que guarda todos os gastos
+import csv
+import os
+
+ARQUIVO = "gastos.csv"
+
+
+def carregar_gastos():
+    """Lê os gastos do arquivo CSV. Se o arquivo não existir, começa vazio."""
+    gastos = []
+    if os.path.exists(ARQUIVO):
+        with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
+            leitor = csv.DictReader(arquivo)
+            for linha in leitor:
+                linha["valor"] = float(linha["valor"])
+                gastos.append(linha)
+    return gastos
+
+
+def salvar_gastos(gastos):
+    """Grava todos os gastos no arquivo CSV."""
+    with open(ARQUIVO, "w", encoding="utf-8", newline="") as arquivo:
+        escritor = csv.DictWriter(arquivo, fieldnames=["descricao", "valor", "categoria"])
+        escritor.writeheader()
+        escritor.writerows(gastos)
+
+
+gastos = carregar_gastos()
 
 while True:
     print()
@@ -30,7 +56,8 @@ while True:
             "categoria": categoria,
         }
         gastos.append(gasto)
-        print("✔ Gasto adicionado!")
+        salvar_gastos(gastos)
+        print("✔ Gasto salvo!")
 
     elif opcao == "2":
         # mostra todos os gastos
