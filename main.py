@@ -1,4 +1,4 @@
-# Controle de Gastos - versão 0.7.0
+# Controle de Gastos - versão 0.8.0
 # Registra, edita e exclui gastos com data, salva em CSV e mostra resumo por categoria e por mês
 
 import csv
@@ -36,6 +36,31 @@ def mostrar_gastos(gastos):
         print(f"{numero}. {gasto['data']} | {gasto['descricao']} | R$ {gasto['valor']:.2f} | {gasto['categoria']}")
 
 
+def primeira_maiuscula(texto):
+    """Deixa só a primeira letra maiúscula, sem mexer no resto."""
+    texto = texto.strip()
+    return texto[:1].upper() + texto[1:]
+
+
+def escolher_categoria(gastos):
+    """Mostra as categorias já usadas e deixa escolher pelo número ou digitar uma nova."""
+    categorias = []
+    for gasto in gastos:
+        if gasto["categoria"] not in categorias:
+            categorias.append(gasto["categoria"])
+    categorias.sort()
+
+    if len(categorias) > 0:
+        print("Categorias já usadas:")
+        for numero, categoria in enumerate(categorias, start=1):
+            print(f"  {numero}. {categoria}")
+
+    escolha = input("Categoria (número ou nome novo): ").strip()
+    if escolha.isdigit() and 1 <= int(escolha) <= len(categorias):
+        return categorias[int(escolha) - 1]
+    return escolha.capitalize()
+
+
 gastos = carregar_gastos()
 
 while True:
@@ -52,10 +77,12 @@ while True:
 
     if opcao == "1":
         # pede os dados do gasto
-        descricao = input("Descrição: ")
+        descricao = primeira_maiuscula(input("Descrição: "))
         valor_texto = input("Valor (ex: 25,90): ")
-        categoria = input("Categoria: ").strip().capitalize()
-
+        categoria = escolher_categoria(gastos)
+        if categoria == "":
+            print("A categoria não pode ficar vazia!")
+            continue
         try:
             valor = float(valor_texto.replace(",", "."))
         except ValueError:
@@ -129,7 +156,7 @@ while True:
 
         nova_descricao = input(f"Descrição [{gasto['descricao']}]: ").strip()
         if nova_descricao != "":
-            gasto["descricao"] = nova_descricao
+            gasto["descricao"] = primeira_maiuscula(nova_descricao)
 
         novo_valor = input(f"Valor [{gasto['valor']:.2f}]: ").strip()
         if novo_valor != "":
@@ -138,7 +165,8 @@ while True:
             except ValueError:
                 print("Valor inválido! O valor não foi alterado.")
 
-        nova_categoria = input(f"Categoria [{gasto['categoria']}]: ").strip().capitalize()
+        print(f"Categoria atual: {gasto['categoria']} (Enter mantém)")
+        nova_categoria = escolher_categoria(gastos)
         if nova_categoria != "":
             gasto["categoria"] = nova_categoria
 
