@@ -1,5 +1,5 @@
-# Controle de Gastos - versão 0.6.0
-# Registra gastos com data, salva em CSV e mostra resumo por categoria e por mês
+# Controle de Gastos - versão 0.7.0
+# Registra, edita e exclui gastos com data, salva em CSV e mostra resumo por categoria e por mês
 
 import csv
 import os
@@ -27,6 +27,13 @@ def salvar_gastos(gastos):
         escritor = csv.DictWriter(arquivo, fieldnames=["data", "descricao", "valor", "categoria"])
         escritor.writeheader()
         escritor.writerows(gastos)
+        
+
+def mostrar_gastos(gastos):
+    """Mostra todos os gastos numerados."""
+    print()
+    for numero, gasto in enumerate(gastos, start=1):
+        print(f"{numero}. {gasto['data']} | {gasto['descricao']} | R$ {gasto['valor']:.2f} | {gasto['categoria']}")
 
 
 gastos = carregar_gastos()
@@ -37,7 +44,9 @@ while True:
     print("1. Adicionar gasto")
     print("2. Listar gastos")
     print("3. Resumo")
-    print("4. Sair")
+    print("4. Editar gasto")
+    print("5. Excluir gasto")
+    print("6. Sair")
 
     opcao = input("Escolha uma opção: ")
 
@@ -79,9 +88,7 @@ while True:
         if len(gastos) == 0:
             print("Nenhum gasto cadastrado ainda.")
         else:
-            print()
-            for gasto in gastos:
-                print(f"{gasto['data']} | {gasto['descricao']} | R$ {gasto['valor']:.2f} | {gasto['categoria']}")
+            mostrar_gastos(gastos)
             input("\nPressione Enter para voltar ao menu...")
 
     elif opcao == "3":
@@ -104,7 +111,63 @@ while True:
         print("---------------------------")
         print(f"TOTAL ............ R$ {sum(totais.values()):.2f}")
         input("\nPressione Enter para voltar ao menu...")
+
     elif opcao == "4":
+        # edita um gasto
+        if len(gastos) == 0:
+            print("Nenhum gasto cadastrado ainda.")
+            continue
+        mostrar_gastos(gastos)
+        escolha = input("\nNúmero do gasto para editar (Enter = cancelar): ").strip()
+        if escolha == "":
+            continue
+        if not escolha.isdigit() or not 1 <= int(escolha) <= len(gastos):
+            print("Número inválido!")
+            continue
+        gasto = gastos[int(escolha) - 1]
+        print("Deixe em branco (Enter) para manter o valor atual.")
+
+        nova_descricao = input(f"Descrição [{gasto['descricao']}]: ").strip()
+        if nova_descricao != "":
+            gasto["descricao"] = nova_descricao
+
+        novo_valor = input(f"Valor [{gasto['valor']:.2f}]: ").strip()
+        if novo_valor != "":
+            try:
+                gasto["valor"] = float(novo_valor.replace(",", "."))
+            except ValueError:
+                print("Valor inválido! O valor não foi alterado.")
+
+        nova_categoria = input(f"Categoria [{gasto['categoria']}]: ").strip().capitalize()
+        if nova_categoria != "":
+            gasto["categoria"] = nova_categoria
+
+        salvar_gastos(gastos)
+        print("✔ Gasto atualizado!")    
+    
+    elif opcao == "5":
+        # exclui um gasto
+        if len(gastos) == 0:
+            print("Nenhum gasto cadastrado ainda.")
+            continue
+        mostrar_gastos(gastos)
+        escolha = input("\nNúmero do gasto para excluir (Enter = cancelar): ").strip()
+        if escolha == "":
+            continue
+        if not escolha.isdigit() or not 1 <= int(escolha) <= len(gastos):
+            print("Número inválido!")
+            continue
+        indice = int(escolha) - 1
+        gasto = gastos[indice]
+        confirma = input(f"Excluir '{gasto['descricao']}' de R$ {gasto['valor']:.2f}? (s/n): ").strip().lower()
+        if confirma == "s":
+            gastos.pop(indice)
+            salvar_gastos(gastos)
+            print("✔ Gasto excluído!")
+        else:
+            print("Exclusão cancelada.")
+
+    elif opcao == "6":
         print("Até logo!")
         break
     else:
