@@ -11,6 +11,8 @@ manipulação de arquivos e, nas próximas versões, banco de dados.
 - Validação do valor digitado
 - Resumo com total por categoria e total geral
 - Data em cada gasto e resumo filtrado por mês
+- Editar e excluir gastos
+- Escolha de categoria pela lista, evitando categorias duplicadas
 
 ## ▶️ Como rodar
 ```
