@@ -1,7 +1,7 @@
-# Controle de Gastos - versão 0.2
+# Controle de Gastos - versão 0.3
 # Menu principal do programa
 
-gastos = []  # NOVO: lista que guarda todos os gastos
+gastos = []  # lista que guarda todos os gastos
 
 while True:
     print()
@@ -13,12 +13,16 @@ while True:
     opcao = input("Escolha uma opção: ")
 
     if opcao == "1":
-        # NOVO: pede os dados do gasto
+        # pede os dados do gasto
         descricao = input("Descrição: ")
         valor_texto = input("Valor (ex: 25,90): ")
         categoria = input("Categoria: ")
 
-        valor = float(valor_texto.replace(",", "."))
+        try:
+            valor = float(valor_texto.replace(",", "."))
+        except ValueError:
+            print("Valor inválido! Digite um número, ex: 25,90")
+            continue
 
         gasto = {
             "descricao": descricao,
@@ -29,7 +33,7 @@ while True:
         print("✔ Gasto adicionado!")
 
     elif opcao == "2":
-        # NOVO: mostra todos os gastos
+        # mostra todos os gastos
         if len(gastos) == 0:
             print("Nenhum gasto cadastrado ainda.")
         else:
