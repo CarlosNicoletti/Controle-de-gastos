@@ -34,7 +34,8 @@ while True:
     print("=== CONTROLE DE GASTOS ===")
     print("1. Adicionar gasto")
     print("2. Listar gastos")
-    print("3. Sair")
+    print("3. Resumo")
+    print("4. Sair")
 
     opcao = input("Escolha uma opção: ")
 
@@ -69,6 +70,23 @@ while True:
                 print(f"{gasto['descricao']} | R$ {gasto['valor']:.2f} | {gasto['categoria']}")
 
     elif opcao == "3":
+        # soma os gastos de cada categoria
+        totais = {}
+        for gasto in gastos:
+            categoria = gasto["categoria"]
+            if categoria in totais:
+                totais[categoria] += gasto["valor"]
+            else:
+                totais[categoria] = gasto["valor"]
+
+        print()
+        print("=== RESUMO ===")
+        for categoria, total in totais.items():
+            print(f"{categoria} ...... R$ {total:.2f}")
+        print("---------------------------")
+        print(f"TOTAL ............ R$ {sum(totais.values()):.2f}")
+    
+    elif opcao == "4":
         print("Até logo!")
         break
     else:
