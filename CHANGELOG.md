@@ -2,6 +2,18 @@
 
 Todas as mudanças importantes deste projeto ficam registradas aqui.
 
+## [Não lançado]
+### Adicionado
+- Versão web com Flask, rodando no navegador (branch `versao-web`)
+- Tabela com todos os gastos, no visual preto e laranja do portfólio
+- Formulário para adicionar gastos, com máscara de valor no padrão brasileiro (ex: 25,00)
+- Escolha de categoria pela lista, com opção "+ Nova categoria"
+- Botões para editar e excluir gastos, com confirmação antes de excluir
+- Página de resumo com total por categoria e filtro por mês
+- Valores exibidos no padrão brasileiro (R$ 1.234,56)
+### Alterado
+- Funções do banco de dados separadas no módulo `banco.py`, usado pelo terminal e pela web
+
 ## [1.0.0] - 2026-11-30
 ### Alterado
 - Os gastos passam a ser salvos em um banco de dados SQLite (gastos.db) em vez de CSV
