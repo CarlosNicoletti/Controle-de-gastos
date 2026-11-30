@@ -16,12 +16,14 @@
         <form class="formulario" method="post" action="{{ url_for('adicionar') }}">
       <input type="text" name="descricao" placeholder="Descrição" required>
       <input type="text" name="valor" id="valor" placeholder="Valor (R$)" inputmode="numeric" required>
-      <input type="text" name="categoria" placeholder="Categoria" list="categorias" required>
-      <datalist id="categorias">
+            <select name="categoria" id="categoria" required>
+        <option value="" disabled selected>Categoria</option>
         {% for categoria in categorias %}
-          <option value="{{ categoria }}">
+          <option value="{{ categoria }}">{{ categoria }}</option>
         {% endfor %}
-      </datalist>
+        <option value="__nova__">+ Nova categoria</option>
+      </select>
+      <input type="text" name="nova_categoria" id="nova-categoria" placeholder="Nome da nova categoria" hidden>
       <input type="date" name="data" value="{{ hoje }}" required>
       <button type="submit">Adicionar</button>
     </form>

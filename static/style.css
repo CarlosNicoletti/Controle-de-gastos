@@ -73,6 +73,7 @@ td:last-child {
 }
 
 .formulario input,
+.formulario select,
 .formulario button {
   padding: 10px 12px;
   border-radius: 8px;

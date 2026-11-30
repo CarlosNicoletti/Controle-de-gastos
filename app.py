@@ -25,7 +25,10 @@ def inicio():
 @app.route("/adicionar", methods=["POST"])
 def adicionar():
     descricao = request.form["descricao"].strip()
-    categoria = request.form["categoria"].strip().capitalize()
+    categoria = request.form["categoria"]
+    if categoria == "__nova__":
+        categoria = request.form["nova_categoria"]
+    categoria = categoria.strip().capitalize()
     try:
         valor = float(request.form["valor"].replace(".", "").replace(",", "."))
         data = datetime.strptime(request.form["data"], "%Y-%m-%d").strftime("%d/%m/%Y")
