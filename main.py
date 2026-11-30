@@ -1,5 +1,5 @@
-# Controle de Gastos - versão 0.8.0
-# Registra, edita e exclui gastos com data, salva em CSV e mostra resumo por categoria e por mês
+# Controle de Gastos - versão 1.0.0
+# Registra, edita e exclui gastos com data, salva em banco SQLite e mostra resumo por categoria e por mês
 
 import csv
 import os
@@ -98,14 +98,6 @@ def excluir_gasto(id_gasto):
     conexao.close()
 
 
-def salvar_gastos(gastos):
-    """Grava todos os gastos no arquivo CSV."""
-    with open(ARQUIVO, "w", encoding="utf-8", newline="") as arquivo:
-        escritor = csv.DictWriter(arquivo, fieldnames=["data", "descricao", "valor", "categoria"])
-        escritor.writeheader()
-        escritor.writerows(gastos)
-
-
 def mostrar_gastos(gastos):
     """Mostra todos os gastos numerados."""
     print()
@@ -133,8 +125,11 @@ def escolher_categoria(gastos):
             print(f"  {numero}. {categoria}")
 
     escolha = input("Categoria (número ou nome novo): ").strip()
-    if escolha.isdigit() and 1 <= int(escolha) <= len(categorias):
-        return categorias[int(escolha) - 1]
+    if escolha.isdigit():
+        if 1 <= int(escolha) <= len(categorias):
+            return categorias[int(escolha) - 1]
+        print("Número de categoria inválido!")
+        return ""
     return escolha.capitalize()
 
 
