@@ -90,6 +90,14 @@ def atualizar_gasto(gasto):
     conexao.close()
 
 
+def excluir_gasto(id_gasto):
+    """Apaga do banco o gasto com este id."""
+    conexao = sqlite3.connect(BANCO)
+    conexao.execute("DELETE FROM gastos WHERE id = ?", (id_gasto,))
+    conexao.commit()
+    conexao.close()
+
+
 def salvar_gastos(gastos):
     """Grava todos os gastos no arquivo CSV."""
     with open(ARQUIVO, "w", encoding="utf-8", newline="") as arquivo:
@@ -260,8 +268,8 @@ while True:
         gasto = gastos[indice]
         confirma = input(f"Excluir '{gasto['descricao']}' de R$ {gasto['valor']:.2f}? (s/n): ").strip().lower()
         if confirma == "s":
+            excluir_gasto(gastos[indice]["id"])
             gastos.pop(indice)
-            salvar_gastos(gastos)
             print("✔ Gasto excluído!")
         else:
             print("Exclusão cancelada.")
