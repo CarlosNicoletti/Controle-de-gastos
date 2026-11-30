@@ -115,6 +115,24 @@ td:nth-child(4) {
   color: var(--destaque);
 }
 
+.acoes form {
+  display: inline;
+}
+
+a.botao-icone {
+  text-decoration: none;
+}
+
+.link-voltar {
+  display: inline-block;
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+
+.link-voltar:hover {
+  color: var(--destaque);
+}
+
 @media (max-width: 700px) {
   .formulario {
     grid-template-columns: 1fr;

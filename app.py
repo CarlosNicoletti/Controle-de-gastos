@@ -2,7 +2,7 @@ from datetime import datetime
 
 from flask import Flask, render_template, request, redirect, url_for
 
-from banco import criar_banco, migrar_csv, carregar_gastos, inserir_gasto, excluir_gasto
+from banco import criar_banco, migrar_csv, carregar_gastos, buscar_gasto, inserir_gasto, atualizar_gasto, excluir_gasto
 
 app = Flask(__name__)
 criar_banco()
@@ -56,6 +56,24 @@ def adicionar():
 def excluir(id_gasto):
     excluir_gasto(id_gasto)
     return redirect(url_for("inicio"))
+
+
+@app.route("/editar/<int:id_gasto>", methods=["GET", "POST"])
+def editar(id_gasto):
+    gasto = buscar_gasto(id_gasto)
+    if gasto is None:
+        return redirect(url_for("inicio"))
+
+    if request.method == "POST":
+        novo = ler_formulario()
+        if novo:
+            novo["id"] = id_gasto
+            atualizar_gasto(novo)
+        return redirect(url_for("inicio"))
+
+    categorias = sorted({g["categoria"] for g in carregar_gastos()})
+    data_formulario = datetime.strptime(gasto["data"], "%d/%m/%Y").strftime("%Y-%m-%d")
+    return render_template("editar.html", gasto=gasto, categorias=categorias, data_formulario=data_formulario)
 
 
 if __name__ == "__main__":

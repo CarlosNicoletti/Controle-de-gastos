@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar gasto - Controle de Gastos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <h1>Editar <span>Gasto</span></h1>
+  </header>
+
+  <main class="container">
+    <form class="formulario" method="post">
+      <input type="text" name="descricao" value="{{ gasto.descricao }}" placeholder="Descrição" required>
+      <input type="text" name="valor" id="valor" value="{{ '%.2f'|format(gasto.valor)|replace('.', ',') }}" placeholder="Valor (R$)" inputmode="numeric" required>
+      <select name="categoria" id="categoria" required>
+        {% for categoria in categorias %}
+          <option value="{{ categoria }}" {% if categoria == gasto.categoria %}selected{% endif %}>{{ categoria }}</option>
+        {% endfor %}
+        <option value="__nova__">+ Nova categoria</option>
+      </select>
+      <input type="text" name="nova_categoria" id="nova-categoria" placeholder="Nome da nova categoria" hidden>
+      <input type="date" name="data" value="{{ data_formulario }}" required>
+      <button type="submit">Salvar</button>
+    </form>
+
+    <a href="{{ url_for('inicio') }}" class="link-voltar">← Voltar sem salvar</a>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

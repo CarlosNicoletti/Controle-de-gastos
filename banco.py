@@ -62,6 +62,17 @@ def carregar_gastos():
     return [dict(linha) for linha in linhas]
 
 
+def buscar_gasto(id_gasto):
+    """Busca um gasto pelo id. Devolve None se ele não existir."""
+    conexao = sqlite3.connect(BANCO)
+    conexao.row_factory = sqlite3.Row
+    linha = conexao.execute("SELECT * FROM gastos WHERE id = ?", (id_gasto,)).fetchone()
+    conexao.close()
+    if linha is None:
+        return None
+    return dict(linha)
+
+
 def inserir_gasto(gasto):
     """Grava um gasto novo no banco e devolve o id que ele recebeu."""
     conexao = sqlite3.connect(BANCO)

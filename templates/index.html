@@ -41,7 +41,8 @@
             <td>{{ gasto.categoria }}</td>
             <td>{{ gasto.valor|reais }}</td>
                         <td class="acoes">
-              <form method="post" action="{{ url_for('excluir', id_gasto=gasto.id) }}" class="form-excluir" data-descricao="{{ gasto.descricao }}">
+                        <a href="{{ url_for('editar', id_gasto=gasto.id) }}" class="botao-icone" title="Editar">✏️</a>
+                        <form method="post" action="{{ url_for('excluir', id_gasto=gasto.id) }}" class="form-excluir" data-descricao="{{ gasto.descricao }}">
                 <button type="submit" class="botao-icone" title="Excluir">🗑</button>
               </form>
             </td>
