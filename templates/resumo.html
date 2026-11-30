@@ -46,6 +46,7 @@
       <p>Nenhum gasto neste período.</p>
     {% endif %}
   </main>
+    {% include "rodape.html" %}
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script>
     const totais = {{ totais|tojson }};
