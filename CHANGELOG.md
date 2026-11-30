@@ -2,6 +2,13 @@
 
 Todas as mudanças importantes deste projeto ficam registradas aqui.
 
+## [2.0.1] - 2026-11-30
+### Adicionado
+- Rodapé com o autor, links para o portfólio e o código, e para reportar problemas
+- Site de demonstração publicado em https://nicoletti.pythonanywhere.com
+### Corrigido
+- A página de editar gasto dava erro por um import faltando no app.py
+
 ## [2.0.0] - 2026-11-30
 ### Adicionado
 - Versão web com Flask, rodando no navegador (branch `versao-web`)
