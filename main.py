@@ -79,13 +79,24 @@ def inserir_gasto(gasto):
     return novo_id
 
 
+def atualizar_gasto(gasto):
+    """Grava no banco as alterações de um gasto que já existe."""
+    conexao = sqlite3.connect(BANCO)
+    conexao.execute(
+        "UPDATE gastos SET data = ?, descricao = ?, valor = ?, categoria = ? WHERE id = ?",
+        (gasto["data"], gasto["descricao"], gasto["valor"], gasto["categoria"], gasto["id"]),
+    )
+    conexao.commit()
+    conexao.close()
+
+
 def salvar_gastos(gastos):
     """Grava todos os gastos no arquivo CSV."""
     with open(ARQUIVO, "w", encoding="utf-8", newline="") as arquivo:
         escritor = csv.DictWriter(arquivo, fieldnames=["data", "descricao", "valor", "categoria"])
         escritor.writeheader()
         escritor.writerows(gastos)
-        
+
 
 def mostrar_gastos(gastos):
     """Mostra todos os gastos numerados."""
@@ -230,7 +241,7 @@ while True:
         if nova_categoria != "":
             gasto["categoria"] = nova_categoria
 
-        salvar_gastos(gastos)
+        atualizar_gasto(gasto)
         print("✔ Gasto atualizado!")    
     
     elif opcao == "5":
