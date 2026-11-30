@@ -2,7 +2,7 @@ from datetime import datetime
 
 from flask import Flask, render_template, request, redirect, url_for
 
-from banco import criar_banco, migrar_csv, carregar_gastos, inserir_gasto
+from banco import criar_banco, migrar_csv, carregar_gastos, inserir_gasto, excluir_gasto
 
 app = Flask(__name__)
 criar_banco()
@@ -22,8 +22,8 @@ def inicio():
     return render_template("index.html", gastos=gastos, categorias=categorias, hoje=hoje)
 
 
-@app.route("/adicionar", methods=["POST"])
-def adicionar():
+def ler_formulario():
+    """Lê e valida os campos do formulário. Devolve o gasto, ou None se algo estiver errado."""
     descricao = request.form["descricao"].strip()
     categoria = request.form["categoria"]
     if categoria == "__nova__":
@@ -33,16 +33,28 @@ def adicionar():
         valor = float(request.form["valor"].replace(".", "").replace(",", "."))
         data = datetime.strptime(request.form["data"], "%Y-%m-%d").strftime("%d/%m/%Y")
     except ValueError:
-        return redirect(url_for("inicio"))
+        return None
+    if not descricao or not categoria or valor <= 0:
+        return None
+    return {
+        "data": data,
+        "descricao": descricao[:1].upper() + descricao[1:],
+        "valor": valor,
+        "categoria": categoria,
+    }
 
-    if descricao and categoria and valor > 0:
-        gasto = {
-            "data": data,
-            "descricao": descricao[:1].upper() + descricao[1:],
-            "valor": valor,
-            "categoria": categoria,
-        }
+
+@app.route("/adicionar", methods=["POST"])
+def adicionar():
+    gasto = ler_formulario()
+    if gasto:
         inserir_gasto(gasto)
+    return redirect(url_for("inicio"))
+
+
+@app.route("/excluir/<int:id_gasto>", methods=["POST"])
+def excluir(id_gasto):
+    excluir_gasto(id_gasto)
     return redirect(url_for("inicio"))
 
 
