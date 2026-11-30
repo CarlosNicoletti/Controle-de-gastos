@@ -2,7 +2,7 @@
 
 Todas as mudanças importantes deste projeto ficam registradas aqui.
 
-## [Não lançado]
+## [2.0.0] - 2026-11-30
 ### Adicionado
 - Versão web com Flask, rodando no navegador (branch `versao-web`)
 - Tabela com todos os gastos, no visual preto e laranja do portfólio
@@ -11,6 +11,8 @@ Todas as mudanças importantes deste projeto ficam registradas aqui.
 - Botões para editar e excluir gastos, com confirmação antes de excluir
 - Página de resumo com total por categoria e filtro por mês
 - Valores exibidos no padrão brasileiro (R$ 1.234,56)
+- Gráfico de rosca dos gastos por categoria na página de resumo
+
 ### Alterado
 - Funções do banco de dados separadas no módulo `banco.py`, usado pelo terminal e pela web
 

@@ -38,10 +38,40 @@
             <tr><th>Total</th><th>{{ total_geral|reais }}</th></tr>
           </tfoot>
         </table>
+              <div class="grafico">
+          <canvas id="grafico"></canvas>
+        </div>
       </div>
     {% else %}
       <p>Nenhum gasto neste período.</p>
     {% endif %}
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    const totais = {{ totais|tojson }};
+    if (Object.keys(totais).length > 0) {
+      new Chart(document.getElementById("grafico"), {
+        type: "doughnut",
+        data: {
+          labels: Object.keys(totais),
+                      datasets: [{
+            data: Object.values(totais),
+            backgroundColor: ["#ff7a1a", "#4f8cff", "#2ecc71", "#e74c3c", "#9b59b6", "#f1c40f", "#1abc9c", "#e67e22"],
+            borderColor: "#1a1a1a",
+          }],
+        },
+        options: {
+            plugins: {
+            legend: { labels: { color: "#e6e8ec" } },
+            tooltip: {
+              callbacks: {
+                label: (contexto) => " " + contexto.parsed.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+              },
+            },
+          },
+        },
+      });
+    }
+  </script>
 </body>
 </html>

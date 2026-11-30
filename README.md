@@ -1,32 +1,55 @@
 # 💰 Controle de Gastos
 
-Programa de terminal em **Python** para registrar e acompanhar gastos pessoais.
-Estou construindo este projeto passo a passo para praticar lógica de programação,
-manipulação de arquivos e banco de dados.
+Aplicação em **Python** para registrar e acompanhar gastos pessoais, com **versão web** (Flask) e **versão de terminal**.
+Estou construindo este projeto passo a passo para praticar lógica de programação, banco de dados e desenvolvimento web.
 
 ## ✨ Funcionalidades
-- Adicionar gastos com descrição, valor e categoria
-- Listar todos os gastos cadastrados
+- Adicionar, editar e excluir gastos (com confirmação antes de excluir)
+- Tabela com todos os gastos e valores no padrão brasileiro (R$ 1.234,56)
+- Máscara de valor no formulário: os números entram da direita para a esquerda, como em apps de banco
+- Escolha de categoria pela lista, com opção "+ Nova categoria", evitando categorias duplicadas
+- Página de resumo com total por categoria, filtro por mês e gráfico
 - Dados salvos em banco de dados SQLite (gastos antigos em CSV são migrados automaticamente)
-- Validação do valor digitado
-- Resumo com total por categoria e total geral
-- Data em cada gasto e resumo filtrado por mês
-- Editar e excluir gastos
-- Escolha de categoria pela lista, evitando categorias duplicadas
+
+## 🛠️ Tecnologias
+- **Back-end:** Python, Flask
+- **Banco de dados:** SQLite (SQL)
+- **Front-end:** HTML, CSS, JavaScript, Jinja (templates) e Chart.js (gráfico)
 
 ## ▶️ Como rodar
+
+**Versão web**
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python app.py
+```
+Depois, abra **http://127.0.0.1:5000** no navegador.
+
+**Versão de terminal**
 ```
 python main.py
 ```
 
-## 🛣️ Próximos passos
-- [x] Resumo por categoria e total geral
-- [x] Filtrar gastos por mês
-- [x] Editar e excluir gastos
-- [x] Trocar o CSV por um banco de dados SQLite
-- [ ] Gráfico dos gastos por categoria
+## 🗂️ Estrutura
+```
+├── app.py           → versão web (rotas do Flask)
+├── main.py          → versão de terminal
+├── banco.py         → funções do banco de dados, usadas pelas duas versões
+├── templates/       → páginas HTML
+├── static/          → CSS e JavaScript
+└── requirements.txt → bibliotecas necessárias
+```
 
+## 🛣️ Próximos passos
+- [x] Resumo por categoria e filtro por mês
+- [x] Editar e excluir gastos
+- [x] Banco de dados SQLite
+- [x] Versão web com Flask
+- [x] Gráfico dos gastos por categoria
+- [ ] Publicar a versão web na internet
+- [ ] Tabela de categorias no banco (SQL com JOIN)
 
 ## 📚 O que estou aprendendo
-`while`, `if/elif/else`, listas, dicionários, funções, `try/except`,
-arquivos CSV, banco de dados **SQLite** com **SQL** (`CREATE`, `INSERT`, `SELECT`, `UPDATE`, `DELETE`) e Git pelo terminal.
+Lógica de programação em Python, funções e módulos, banco de dados **SQLite** com **SQL** (CRUD),
+desenvolvimento web com **Flask** (rotas, GET e POST, formulários, templates), HTML, CSS, JavaScript e Git (branches, tags).

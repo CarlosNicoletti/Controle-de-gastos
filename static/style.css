@@ -176,6 +176,12 @@ a.botao-icone {
   text-align: right;
 }
 
+.grafico {
+  background: var(--fundo-card);
+  border-radius: 12px;
+  padding: 16px;
+}
+
 @media (max-width: 700px) {
   .resumo {
     grid-template-columns: 1fr;
