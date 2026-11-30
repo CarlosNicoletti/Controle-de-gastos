@@ -65,6 +65,43 @@ td:last-child {
   text-align: right;
 }
 
+.formulario {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 1.2fr auto;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.formulario input,
+.formulario button {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: var(--fundo-card);
+  color: var(--texto);
+  font: inherit;
+  color-scheme: dark;
+}
+
+.formulario input:focus {
+  outline: none;
+  border-color: var(--destaque);
+}
+
+.formulario button {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: #111;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   th,
   td {

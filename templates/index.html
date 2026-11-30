@@ -13,6 +13,19 @@
 
   <main class="container">
 
+        <form class="formulario" method="post" action="{{ url_for('adicionar') }}">
+      <input type="text" name="descricao" placeholder="Descrição" required>
+      <input type="text" name="valor" id="valor" placeholder="Valor (R$)" inputmode="numeric" required>
+      <input type="text" name="categoria" placeholder="Categoria" list="categorias" required>
+      <datalist id="categorias">
+        {% for categoria in categorias %}
+          <option value="{{ categoria }}">
+        {% endfor %}
+      </datalist>
+      <input type="date" name="data" value="{{ hoje }}" required>
+      <button type="submit">Adicionar</button>
+    </form>
+
   {% if gastos %}
     <table>
       <thead>
@@ -24,7 +37,7 @@
             <td>{{ gasto.data }}</td>
             <td>{{ gasto.descricao }}</td>
             <td>{{ gasto.categoria }}</td>
-            <td>R$ {{ "%.2f"|format(gasto.valor) }}</td>
+            <td>{{ gasto.valor|reais }}</td>
           </tr>
         {% endfor %}
       </tbody>
@@ -33,5 +46,6 @@
     <p>Nenhum gasto cadastrado ainda.</p>
   {% endif %}
       </main>
-</body>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
 </html>
