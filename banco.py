@@ -2,8 +2,9 @@ import csv
 import os
 import sqlite3
 
-ARQUIVO = "gastos.csv"
-BANCO = "gastos.db"
+PASTA = os.path.dirname(os.path.abspath(__file__))
+ARQUIVO = os.path.join(PASTA, "gastos.csv")
+BANCO = os.path.join(PASTA, "gastos.db")
 
 
 def criar_banco():
