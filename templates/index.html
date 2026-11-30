@@ -31,7 +31,7 @@
   {% if gastos %}
     <table>
       <thead>
-        <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th></tr>
+        <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th></th></tr>
       </thead>
       <tbody>
         {% for gasto in gastos %}
@@ -40,6 +40,11 @@
             <td>{{ gasto.descricao }}</td>
             <td>{{ gasto.categoria }}</td>
             <td>{{ gasto.valor|reais }}</td>
+                        <td class="acoes">
+              <form method="post" action="{{ url_for('excluir', id_gasto=gasto.id) }}" class="form-excluir" data-descricao="{{ gasto.descricao }}">
+                <button type="submit" class="botao-icone" title="Excluir">🗑</button>
+              </form>
+            </td>
           </tr>
         {% endfor %}
       </tbody>

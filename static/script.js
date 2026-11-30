@@ -41,3 +41,13 @@ campoNovaCategoria.addEventListener("blur", () => {
     voltarParaLista();
   }
 });
+
+// Pede confirmação antes de excluir
+document.querySelectorAll(".form-excluir").forEach((form) => {
+  form.addEventListener("submit", (evento) => {
+    const descricao = form.dataset.descricao;
+    if (!confirm(`Excluir "${descricao}"?`)) {
+      evento.preventDefault();
+    }
+  });
+});
