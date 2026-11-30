@@ -3,6 +3,9 @@
 Aplicação em **Python** para registrar e acompanhar gastos pessoais, com **versão web** (Flask) e **versão de terminal**.
 Estou construindo este projeto passo a passo para praticar lógica de programação, banco de dados e desenvolvimento web.
 
+🔗 **Acesse a demonstração:** https://nicoletti.pythonanywhere.com
+*(site de demonstração público, com dados de exemplo)*
+
 ## ✨ Funcionalidades
 - Adicionar, editar e excluir gastos (com confirmação antes de excluir)
 - Tabela com todos os gastos e valores no padrão brasileiro (R$ 1.234,56)
@@ -47,7 +50,7 @@ python main.py
 - [x] Banco de dados SQLite
 - [x] Versão web com Flask
 - [x] Gráfico dos gastos por categoria
-- [ ] Publicar a versão web na internet
+- [x] Publicar a versão web na internet
 - [ ] Tabela de categorias no banco (SQL com JOIN)
 
 ## 📚 O que estou aprendendo
