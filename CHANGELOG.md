@@ -2,6 +2,16 @@
 
 Todas as mudanças importantes deste projeto ficam registradas aqui.
 
+## [1.0.0] - 2026-11-30
+### Alterado
+- Os gastos passam a ser salvos em um banco de dados SQLite (gastos.db) em vez de CSV
+- Adicionar, editar e excluir agora alteram só o gasto afetado, sem reescrever todos os dados
+### Adicionado
+- Migração automática dos gastos de um gastos.csv antigo para o banco
+- Cada gasto ganha um id único
+### Corrigido
+- Digitar um número de categoria que não existe não cria mais uma categoria com esse número
+
 ## [0.8.0] - 2026-11-27
 ### Adicionado
 - Escolha da categoria pela lista de categorias já usadas (por número), evitando duplicadas por erro de digitação
