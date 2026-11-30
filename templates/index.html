@@ -4,9 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Controle de Gastos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>Controle de Gastos</h1>
+  <header class="topo">
+    <h1>Controle de <span>Gastos</span></h1>
+  </header>
+
+  <main class="container">
 
   {% if gastos %}
     <table>
@@ -27,5 +32,6 @@
   {% else %}
     <p>Nenhum gasto cadastrado ainda.</p>
   {% endif %}
+      </main>
 </body>
 </html>
