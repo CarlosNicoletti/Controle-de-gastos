@@ -33,7 +33,7 @@ def migrar_csv():
     conexao = sqlite3.connect(BANCO)
     quantidade = conexao.execute("SELECT COUNT(*) FROM gastos").fetchone()[0]
     if quantidade == 0:
-        gastos_csv = carregar_gastos()
+        gastos_csv = ler_csv()
         for gasto in gastos_csv:
             conexao.execute(
                 "INSERT INTO gastos (data, descricao, valor, categoria) VALUES (?, ?, ?, ?)",
@@ -43,8 +43,8 @@ def migrar_csv():
         print(f"✔ {len(gastos_csv)} gastos copiados do CSV para o banco!")
     conexao.close()
 
-    
-def carregar_gastos():
+
+def ler_csv():
     """Lê os gastos do arquivo CSV. Se o arquivo não existir, começa vazio."""
     gastos = []
     if os.path.exists(ARQUIVO):
@@ -55,6 +55,28 @@ def carregar_gastos():
                 linha.setdefault("data", "sem data")
                 gastos.append(linha)
     return gastos
+
+
+def carregar_gastos():
+    """Lê todos os gastos do banco, do mais antigo para o mais novo."""
+    conexao = sqlite3.connect(BANCO)
+    conexao.row_factory = sqlite3.Row
+    linhas = conexao.execute("SELECT * FROM gastos ORDER BY id").fetchall()
+    conexao.close()
+    return [dict(linha) for linha in linhas]
+
+
+def inserir_gasto(gasto):
+    """Grava um gasto novo no banco e devolve o id que ele recebeu."""
+    conexao = sqlite3.connect(BANCO)
+    cursor = conexao.execute(
+        "INSERT INTO gastos (data, descricao, valor, categoria) VALUES (?, ?, ?, ?)",
+        (gasto["data"], gasto["descricao"], gasto["valor"], gasto["categoria"]),
+    )
+    conexao.commit()
+    novo_id = cursor.lastrowid
+    conexao.close()
+    return novo_id
 
 
 def salvar_gastos(gastos):
@@ -144,8 +166,8 @@ while True:
             "valor": valor,
             "categoria": categoria,
         }
+        gasto["id"] = inserir_gasto(gasto)
         gastos.append(gasto)
-        salvar_gastos(gastos)
         print("✔ Gasto salvo!")
 
     elif opcao == "2":
