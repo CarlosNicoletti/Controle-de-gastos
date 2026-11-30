@@ -2,7 +2,7 @@ from datetime import datetime
 
 from flask import Flask, render_template, request, redirect, url_for
 
-from banco import criar_banco, migrar_csv, carregar_gastos, buscar_gasto, inserir_gasto, atualizar_gasto, excluir_gasto
+from banco import criar_banco, migrar_csv, carregar_gastos, inserir_gasto, excluir_gasto
 
 app = Flask(__name__)
 criar_banco()
@@ -74,6 +74,23 @@ def editar(id_gasto):
     categorias = sorted({g["categoria"] for g in carregar_gastos()})
     data_formulario = datetime.strptime(gasto["data"], "%d/%m/%Y").strftime("%Y-%m-%d")
     return render_template("editar.html", gasto=gasto, categorias=categorias, data_formulario=data_formulario)
+
+
+@app.route("/resumo")
+def resumo():
+    mes = request.args.get("mes", "")
+    gastos = carregar_gastos()
+    if mes:
+        ano, numero_mes = mes.split("-")
+        gastos = [g for g in gastos if g["data"].endswith(f"/{numero_mes}/{ano}")]
+
+    totais = {}
+    for gasto in gastos:
+        categoria = gasto["categoria"]
+        totais[categoria] = totais.get(categoria, 0) + gasto["valor"]
+
+    total_geral = sum(totais.values())
+    return render_template("resumo.html", totais=totais, total_geral=total_geral, mes=mes)
 
 
 if __name__ == "__main__":

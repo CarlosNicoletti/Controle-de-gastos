@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumo - Controle de Gastos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <h1>Resumo dos <span>Gastos</span></h1>
+  </header>
+
+  <main class="container">
+    <nav class="navegacao">
+      <a href="{{ url_for('inicio') }}" class="link-voltar">← Voltar para os gastos</a>
+    </nav>
+
+    <form class="filtro" method="get">
+      <label for="mes">Mês:</label>
+      <input type="month" name="mes" id="mes" value="{{ mes }}">
+      <button type="submit">Filtrar</button>
+      <a href="{{ url_for('resumo') }}" class="link-voltar">Ver todos</a>
+    </form>
+
+    {% if totais %}
+      <div class="resumo">
+        <table>
+          <thead>
+            <tr><th>Categoria</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            {% for categoria, total in totais.items() %}
+              <tr><td>{{ categoria }}</td><td>{{ total|reais }}</td></tr>
+            {% endfor %}
+          </tbody>
+          <tfoot>
+            <tr><th>Total</th><th>{{ total_geral|reais }}</th></tr>
+          </tfoot>
+        </table>
+      </div>
+    {% else %}
+      <p>Nenhum gasto neste período.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

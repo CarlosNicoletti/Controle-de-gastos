@@ -13,6 +13,9 @@
 
   <main class="container">
 
+        <nav class="navegacao">
+      <a href="{{ url_for('resumo') }}" class="link-voltar">📊 Ver resumo e gráfico →</a>
+    </nav>
         <form class="formulario" method="post" action="{{ url_for('adicionar') }}">
       <input type="text" name="descricao" placeholder="Descrição" required>
       <input type="text" name="valor" id="valor" placeholder="Valor (R$)" inputmode="numeric" required>
