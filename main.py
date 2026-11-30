@@ -26,6 +26,24 @@ def criar_banco():
     conexao.close()
 
 
+def migrar_csv():
+    """Passa os gastos do CSV antigo para o banco, se o banco ainda estiver vazio."""
+    if not os.path.exists(ARQUIVO):
+        return
+    conexao = sqlite3.connect(BANCO)
+    quantidade = conexao.execute("SELECT COUNT(*) FROM gastos").fetchone()[0]
+    if quantidade == 0:
+        gastos_csv = carregar_gastos()
+        for gasto in gastos_csv:
+            conexao.execute(
+                "INSERT INTO gastos (data, descricao, valor, categoria) VALUES (?, ?, ?, ?)",
+                (gasto["data"], gasto["descricao"], gasto["valor"], gasto["categoria"]),
+            )
+        conexao.commit()
+        print(f"✔ {len(gastos_csv)} gastos copiados do CSV para o banco!")
+    conexao.close()
+
+    
 def carregar_gastos():
     """Lê os gastos do arquivo CSV. Se o arquivo não existir, começa vazio."""
     gastos = []
@@ -80,6 +98,7 @@ def escolher_categoria(gastos):
 
 
 criar_banco()
+migrar_csv()
 gastos = carregar_gastos()
 
 while True:
