@@ -3,9 +3,27 @@
 
 import csv
 import os
+import sqlite3
 from datetime import datetime
 
 ARQUIVO = "gastos.csv"
+BANCO = "gastos.db"
+
+
+def criar_banco():
+    """Cria o banco e a tabela de gastos, se ainda não existirem."""
+    conexao = sqlite3.connect(BANCO)
+    conexao.execute("""
+        CREATE TABLE IF NOT EXISTS gastos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            data TEXT NOT NULL,
+            descricao TEXT NOT NULL,
+            valor REAL NOT NULL,
+            categoria TEXT NOT NULL
+        )
+    """)
+    conexao.commit()
+    conexao.close()
 
 
 def carregar_gastos():
@@ -61,6 +79,7 @@ def escolher_categoria(gastos):
     return escolha.capitalize()
 
 
+criar_banco()
 gastos = carregar_gastos()
 
 while True:

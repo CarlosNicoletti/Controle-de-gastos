@@ -1,5 +1,6 @@
 # Dados pessoais (não vão para o GitHub)
 gastos.csv
+gastos.db
 
 # Arquivos gerados pelo Python
 __pycache__/
