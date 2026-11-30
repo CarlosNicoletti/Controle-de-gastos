@@ -2,7 +2,7 @@ from datetime import datetime
 
 from flask import Flask, render_template, request, redirect, url_for
 
-from banco import criar_banco, migrar_csv, carregar_gastos, inserir_gasto, excluir_gasto
+from banco import criar_banco, migrar_csv, carregar_gastos, buscar_gasto, inserir_gasto, atualizar_gasto, excluir_gasto
 
 app = Flask(__name__)
 criar_banco()
