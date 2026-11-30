@@ -4,3 +4,4 @@ gastos.db
 
 # Arquivos gerados pelo Python
 __pycache__/
+.venv/
