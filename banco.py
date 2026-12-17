@@ -65,11 +65,16 @@ def ler_csv():
     return gastos
 
 
-def carregar_gastos():
+def carregar_gastos(usuario_id=None):
     """Lê todos os gastos do banco, do mais antigo para o mais novo."""
     conexao = sqlite3.connect(BANCO)
     conexao.row_factory = sqlite3.Row
-    linhas = conexao.execute("SELECT * FROM gastos ORDER BY id").fetchall()
+    if usuario_id is None:
+        linhas = conexao.execute("SELECT * FROM gastos ORDER BY id").fetchall()
+    else:
+        linhas = conexao.execute(
+            "SELECT * FROM gastos WHERE usuario_id = ? ORDER BY id", (usuario_id,)
+        ).fetchall()
     conexao.close()
     return [dict(linha) for linha in linhas]
 
@@ -89,8 +94,8 @@ def inserir_gasto(gasto):
     """Grava um gasto novo no banco e devolve o id que ele recebeu."""
     conexao = sqlite3.connect(BANCO)
     cursor = conexao.execute(
-        "INSERT INTO gastos (data, descricao, valor, categoria) VALUES (?, ?, ?, ?)",
-        (gasto["data"], gasto["descricao"], gasto["valor"], gasto["categoria"]),
+    "INSERT INTO gastos (data, descricao, valor, categoria, usuario_id) VALUES (?, ?, ?, ?, ?)",
+        (gasto["data"], gasto["descricao"], gasto["valor"], gasto["categoria"], gasto.get("usuario_id")),
     )
     conexao.commit()
     novo_id = cursor.lastrowid
