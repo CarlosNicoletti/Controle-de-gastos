@@ -1,10 +1,13 @@
+import os
 from datetime import datetime
 
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
+from werkzeug.security import generate_password_hash, check_password_hash
 
-from banco import criar_banco, migrar_csv, carregar_gastos, buscar_gasto, inserir_gasto, atualizar_gasto, excluir_gasto
+from banco import criar_banco, migrar_csv, carregar_gastos, buscar_gasto, inserir_gasto, atualizar_gasto, excluir_gasto, criar_usuario, buscar_usuario_por_email
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "chave-so-para-testes-locais")
 criar_banco()
 migrar_csv()
 @app.template_filter("reais")
@@ -91,6 +94,57 @@ def resumo():
 
     total_geral = sum(totais.values())
     return render_template("resumo.html", totais=totais, total_geral=total_geral, mes=mes)
+
+
+@app.route("/cadastro", methods=["GET", "POST"])
+def cadastro():
+    if request.method == "GET":
+        return render_template("cadastro.html")
+
+    nome = request.form["nome"].strip()
+    email = request.form["email"].strip().lower()
+    senha = request.form["senha"]
+    confirmar = request.form["confirmar"]
+
+    erro = None
+    if not nome or not email:
+        erro = "Preencha nome e e-mail."
+    elif len(senha) < 6:
+        erro = "A senha precisa ter pelo menos 6 caracteres."
+    elif senha != confirmar:
+        erro = "As senhas não são iguais."
+    else:
+        novo_id = criar_usuario(nome, email, generate_password_hash(senha))
+        if novo_id is None:
+            erro = "Já existe uma conta com esse e-mail."
+        else:
+            session["usuario_id"] = novo_id
+            session["usuario_nome"] = nome
+            return redirect(url_for("inicio"))
+
+    return render_template("cadastro.html", erro=erro, nome=nome, email=email)
+
+
+@app.route("/entrar", methods=["GET", "POST"])
+def entrar():
+    if request.method == "GET":
+        return render_template("entrar.html")
+
+    email = request.form["email"].strip().lower()
+    senha = request.form["senha"]
+    usuario = buscar_usuario_por_email(email)
+    if usuario is None or not check_password_hash(usuario["senha_hash"], senha):
+        return render_template("entrar.html", erro="E-mail ou senha incorretos.", email=email)
+
+    session["usuario_id"] = usuario["id"]
+    session["usuario_nome"] = usuario["nome"]
+    return redirect(url_for("inicio"))
+
+
+@app.route("/sair")
+def sair():
+    session.clear()
+    return redirect(url_for("entrar"))
 
 
 if __name__ == "__main__":
