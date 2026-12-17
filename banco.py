@@ -79,11 +79,16 @@ def carregar_gastos(usuario_id=None):
     return [dict(linha) for linha in linhas]
 
 
-def buscar_gasto(id_gasto):
+def buscar_gasto(id_gasto, usuario_id=None):
     """Busca um gasto pelo id. Devolve None se ele não existir."""
     conexao = sqlite3.connect(BANCO)
     conexao.row_factory = sqlite3.Row
-    linha = conexao.execute("SELECT * FROM gastos WHERE id = ?", (id_gasto,)).fetchone()
+    if usuario_id is None:
+        linha = conexao.execute("SELECT * FROM gastos WHERE id = ?", (id_gasto,)).fetchone()
+    else:
+        linha = conexao.execute(
+            "SELECT * FROM gastos WHERE id = ? AND usuario_id = ?", (id_gasto, usuario_id)
+        ).fetchone()
     conexao.close()
     if linha is None:
         return None
@@ -114,10 +119,13 @@ def atualizar_gasto(gasto):
     conexao.close()
 
 
-def excluir_gasto(id_gasto):
+def excluir_gasto(id_gasto, usuario_id=None):
     """Apaga do banco o gasto com este id."""
     conexao = sqlite3.connect(BANCO)
-    conexao.execute("DELETE FROM gastos WHERE id = ?", (id_gasto,))
+    if usuario_id is None:
+        conexao.execute("DELETE FROM gastos WHERE id = ?", (id_gasto,))
+    else:
+        conexao.execute("DELETE FROM gastos WHERE id = ? AND usuario_id = ?", (id_gasto, usuario_id))
     conexao.commit()
     conexao.close()
 
