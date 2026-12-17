@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - Controle de Gastos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <h1>Controle de <span>Gastos</span></h1>
+  </header>
+
+  <main class="container">
+    <form class="acesso" method="post">
+      <h2>Criar conta</h2>
+      {% if erro %}<p class="erro">{{ erro }}</p>{% endif %}
+      <input type="text" name="nome" placeholder="Seu nome" value="{{ nome or '' }}" required>
+      <input type="email" name="email" placeholder="E-mail" value="{{ email or '' }}" required>
+      <input type="password" name="senha" placeholder="Senha (mínimo 6 caracteres)" minlength="6" required>
+      <input type="password" name="confirmar" placeholder="Repita a senha" minlength="6" required>
+      <button type="submit">Criar conta</button>
+      <p>Já tem conta? <a href="{{ url_for('entrar') }}">Entrar</a></p>
+    </form>
+  </main>
+
+  {% include "rodape.html" %}
+</body>
+</html>
