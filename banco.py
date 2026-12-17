@@ -116,4 +116,30 @@ def excluir_gasto(id_gasto):
     conexao.commit()
     conexao.close()
 
+def criar_usuario(nome, email, senha_hash):
+    """Cadastra um usuário. Devolve o id dele, ou None se o e-mail já existir."""
+    conexao = sqlite3.connect(BANCO)
+    try:
+        cursor = conexao.execute(
+            "INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)",
+            (nome, email, senha_hash),
+        )
+    except sqlite3.IntegrityError:
+        conexao.close()
+        return None
+    novo_id = cursor.lastrowid
+    conexao.execute("UPDATE gastos SET usuario_id = ? WHERE usuario_id IS NULL", (novo_id,))
+    conexao.commit()
+    conexao.close()
+    return novo_id
 
+
+def buscar_usuario_por_email(email):
+    """Busca um usuário pelo e-mail. Devolve None se não existir."""
+    conexao = sqlite3.connect(BANCO)
+    conexao.row_factory = sqlite3.Row
+    linha = conexao.execute("SELECT * FROM usuarios WHERE email = ?", (email,)).fetchone()
+    conexao.close()
+    if linha is None:
+        return None
+    return dict(linha)
