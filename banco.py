@@ -19,6 +19,17 @@ def criar_banco():
             categoria TEXT NOT NULL
         )
     """)
+    conexao.execute("""
+        CREATE TABLE IF NOT EXISTS usuarios (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            senha_hash TEXT NOT NULL
+        )
+    """)
+    colunas = [linha[1] for linha in conexao.execute("PRAGMA table_info(gastos)")]
+    if "usuario_id" not in colunas:
+        conexao.execute("ALTER TABLE gastos ADD COLUMN usuario_id INTEGER REFERENCES usuarios(id)")
     conexao.commit()
     conexao.close()
 
